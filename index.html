@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài liệu ôn tập A1 - Quốc Học Quy Nhơn by SƠN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #0b0e17;
+            color: #e0e7f0;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(0, 200, 255, 0.03), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(100, 0, 255, 0.03), transparent 40%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 2px, transparent 2px, transparent 8px);
+            position: relative;
+        }
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #00ccff, #0066ff);
+            border-radius: 50%;
+            box-shadow: 0 0 20px #00ccff66;
+            animation: floatParticle linear infinite;
+            opacity: 0.3;
+        }
+        @keyframes floatParticle {
+            0% { transform: translateY(110vh) scale(0.2) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-10vh) scale(1.2) rotate(720deg); opacity: 0; }
+        }
+        .glow-text {
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, #00ccff, #0088ff, #a855f7, #00ccff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 4s ease-in-out infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 24px 60px;
+            position: relative;
+            z-index: 1;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 18px 28px;
+            border-bottom: 1px solid rgba(0, 200, 255, 0.12);
+            margin-bottom: 32px;
+            backdrop-filter: blur(4px);
+            background: rgba(11, 14, 23, 0.5);
+            border-radius: 0 0 30px 30px;
+        }
+        .logo h1 {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+        .logo .sub {
+            font-size: 13px;
+            color: #6688bb;
+            letter-spacing: 2px;
+            font-weight: 300;
+            margin-top: 2px;
+        }
+        .nav {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+        .nav a {
+            color: #a0b0d0;
+            text-decoration: none;
+            transition: 0.3s;
+            position: relative;
+            padding: 4px 0;
+            cursor: pointer;
+        }
+        .nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, #00ccff, #a855f7);
+            transition: 0.3s;
+        }
+        .nav a:hover, .nav a.active {
+            color: #00ccff;
+        }
+        .nav a:hover::after, .nav a.active::after {
+            width: 100%;
+        }
+        .hero {
+            background: linear-gradient(145deg, rgba(0, 200, 255, 0.05), rgba(100, 0, 255, 0.05));
+            border: 1px solid rgba(0, 200, 255, 0.10);
+            border-radius: 40px;
+            padding: 40px 44px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+        .hero p {
+            font-size: 17px;
+            color: #99aacd;
+            max-width: 700px;
+            margin: 0 auto 10px;
+            line-height: 1.6;
+        }
+        .hero .badge {
+            display: inline-block;
+            background: rgba(0, 200, 255, 0.08);
+            border: 1px solid rgba(0, 200, 255, 0.2);
+            padding: 6px 24px;
+            border-radius: 40px;
+            font-size: 14px;
+            color: #00ccff;
+            letter-spacing: 1.5px;
+            margin-top: 6px;
+        }
+        .section-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin: 44px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .section-title i {
+            color: #00ccff;
+            font-size: 24px;
+        }
+        .section-title .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(0, 200, 255, 0.25), transparent);
+        }
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 24px;
+            margin-top: 10px;
+        }
+        .file-card {
+            background: rgba(18, 24, 42, 0.7);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(0, 200, 255, 0.06);
+            border-radius: 24px;
+            padding: 22px 20px 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .file-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(0, 200, 255, 0.03), transparent, rgba(100, 0, 255, 0.03), transparent);
+            animation: spinGlow 12s linear infinite;
+            opacity: 0;
+            transition: 0.5s;
+        }
+        .file-card:hover::before {
+            opacity: 1;
+        }
+        @keyframes spinGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .file-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 200, 255, 0.25);
+            box-shadow: 0 16px 48px rgba(0, 200, 255, 0.06);
+        }
+        .file-card .icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+            display: inline-block;
+            background: rgba(0, 200, 255, 0.06);
+            padding: 6px 12px;
+            border-radius: 14px;
+            color: #00ccff;
+        }
+        .file-card h3 {
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #e8edf5;
+        }
+        .file-card .desc {
+            font-size: 13.5px;
+            color: #8899bb;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .file-card .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12.5px;
+            color: #667799;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            padding-top: 12px;
+        }
+        .file-card .meta .size {
+            background: rgba(255,255,255,0.04);
+            padding: 2px 12px;
+            border-radius: 20px;
+        }
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #0088cc, #0055ff);
+            color: #fff;
+            padding: 7px 18px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 136, 204, 0.2);
+        }
+        .btn-download:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 32px rgba(0, 136, 204, 0.35);
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 44px;
+            flex-wrap: wrap;
+        }
+        .pagination a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            height: 44px;
+            padding: 0 16px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            color: #99aacd;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .pagination a:hover {
+            background: rgba(0, 200, 255, 0.08);
+            border-color: #00ccff;
+            color: #00ccff;
+        }
+        .pagination a.active {
+            background: linear-gradient(135deg, #0088cc, #0055ff);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(0, 136, 204, 0.25);
+        }
+        .footer {
+            margin-top: 56px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            text-align: center;
+            color: #445577;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        .footer a {
+            color: #6688bb;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            color: #00ccff;
+        }
+        .footer .social {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 14px;
+        }
+        .footer .social a {
+            font-size: 22px;
+            color: #445577;
+            transition: 0.3s;
+        }
+        .footer .social a:hover {
+            color: #00ccff;
+            transform: translateY(-3px);
+        }
+        .subject-tag {
+            display: inline-block;
+            background: rgba(0, 200, 255, 0.1);
+            border-radius: 20px;
+            padding: 2px 14px;
+            font-size: 12px;
+            color: #00ccff;
+            margin-top: 4px;
+        }
+        .hidden-section {
+            display: none;
+        }
+        .visible-section {
+            display: block;
+        }
+        @media (max-width: 700px) {
+            .header {
+                flex-direction: column;
+                gap: 14px;
+                align-items: stretch;
+                padding: 16px 18px;
+            }
+            .nav {
+                justify-content: center;
+                gap: 12px;
+                font-size: 12px;
+            }
+            .hero h2 {
+                font-size: 26px;
+            }
+            .hero {
+                padding: 28px 18px;
+            }
+            .section-title {
+                font-size: 20px;
+            }
+            .file-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 18px;
+            }
+            .hero h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <h1 class="glow-text">🏛️ A1 QHQN</h1>
+            <div class="sub">Quốc Học Quy Nhơn • by SƠN</div>
+        </div>
+        <nav class="nav" id="mainNav">
+            <a class="active" data-section="home"><i class="fas fa-home"></i> Trang chủ</a>
+            <a data-section="toan"><i class="fas fa-calculator"></i> Toán</a>
+            <a data-section="van"><i class="fas fa-book-open"></i> Văn</a>
+            <a data-section="anh"><i class="fas fa-language"></i> Anh</a>
+            <a data-section="hoa"><i class="fas fa-flask"></i> Hóa</a>
+            <a data-section="ly"><i class="fas fa-atom"></i> Lý</a>
+            <a data-section="sinh"><i class="fas fa-dna"></i> Sinh</a>
+            <a data-section="decuong"><i class="fas fa-file-alt"></i> Đề cương</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="heroSection">
+        <h2 class="glow-text">📘 Tài liệu ôn tập A1<br>Quốc Học Quy Nhơn</h2>
+        <p>Kho tài liệu, đề cương, câu hỏi trắc nghiệm, video bài giảng và bí kíp ôn thi — dành riêng cho học sinh trường Quốc Học.</p>
+        <div class="badge"><i class="fas fa-star"></i> 2.000+ tài liệu • Cập nhật 2026</div>
+    </section>
+
+    <!-- ===== TRANG CHỦ ===== -->
+    <div id="section-home" class="visible-section">
+        <div class="section-title">
+            <i class="fas fa-thumbs-up"></i> Tài liệu nổi bật
+            <span class="line"></span>
+        </div>
+        <div class="file-grid">
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Toán cuối kì</h3><div class="desc">Tổng hợp 8 chương, có lời giải chi tiết.</div><div class="meta"><span><i class="far fa-calendar-alt"></i> 13/08/2026</span><span class="size">6.2 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Văn cuối kì</h3><div class="desc">Phân tích tác phẩm, nghị luận xã hội.</div><div class="meta"><span><i class="far fa-calendar-alt"></i> 12/08/2026</span><span class="size">4.8 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Anh cuối kì</h3><div class="desc">Ngữ pháp, từ vựng, bài đọc hiểu.</div><div class="meta"><span><i class="far fa-calendar-alt"></i> 11/08/2026</span><span class="size">3.5 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Hóa cuối kì</h3><div class="desc">Công thức, bài tập, lời giải chi tiết.</div><div class="meta"><span><i class="far fa-calendar-alt"></i> 10/08/2026</span><span class="size">5.1 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Lý cuối kì</h3><div class="desc">Định luật, công thức, bài tập có đáp án.</div><div class="meta"><span><i class="far fa-calendar-alt"></i> 09/08/2026</span><span class="size">4.3 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Sinh cuối kì</h3><div class="desc">Di truyền, sinh thái, bài tập có lời giải.</div><div class="meta"><span><i class="far fa-calendar-alt"></i> 08/08/2026</span><span class="size">4.0 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+        </div>
+    </div>
+
+    <!-- ===== TOÁN ===== -->
+    <div id="section-toan" class="hidden-section">
+        <div class="section-title"><i class="fas fa-calculator"></i> Tài liệu ôn Toán <span class="line"></span></div>
+        <div class="file-grid">
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Toán HK2</h3><div class="desc">Đại số + Hình học, có lời giải chi tiết.</div><div class="meta"><span>12/08/2026</span><span class="size">6.2 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Chuyên đề hàm số</h3><div class="desc">Khảo sát, vẽ đồ thị, cực trị.</div><div class="meta"><span>10/08/2026</span><span class="size">3.8 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Bài tập hình không gian</h3><div class="desc">Thể tích, góc, khoảng cách.</div><div class="meta"><span>08/08/2026</span><span class="size">4.1 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề thi thử số 1</h3><div class="desc">Cấu trúc mới, có đáp án chi tiết.</div><div class="meta"><span>05/08/2026</span><span class="size">2.5 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+        </div>
+    </div>
+
+    <!-- ===== VĂN ===== -->
+    <div id="section-van" class="hidden-section">
+        <div class="section-title"><i class="fas fa-book-open"></i> Tài liệu ôn Văn <span class="line"></span></div>
+        <div class="file-grid">
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Văn HK2</h3><div class="desc">Phân tích tác phẩm, nghị luận xã hội.</div><div class="meta"><span>12/08/2026</span><span class="size">4.8 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Các dạng nghị luận</h3><div class="desc">Dàn ý chi tiết, bài mẫu.</div><div class="meta"><span>09/08/2026</span><span class="size">3.2 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Phân tích tác phẩm trọng tâm</h3><div class="desc">Truyện, thơ, kí.</div><div class="meta"><span>07/08/2026</span><span class="size">5.0 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+        </div>
+    </div>
+
+    <!-- ===== ANH ===== -->
+    <div id="section-anh" class="hidden-section">
+        <div class="section-title"><i class="fas fa-language"></i> Tài liệu ôn Anh <span class="line"></span></div>
+        <div class="file-grid">
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Anh HK2</h3><div class="desc">Ngữ pháp, từ vựng, đọc hiểu.</div><div class="meta"><span>11/08/2026</span><span class="size">3.5 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Bài tập trắc nghiệm</h3><div class="desc">300 câu, có đáp án.</div><div class="meta"><span>08/08/2026</span><span class="size">2.8 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+        </div>
+    </div>
+
+    <!-- ===== HÓA ===== -->
+    <div id="section-hoa" class="hidden-section">
+        <div class="section-title"><i class="fas fa-flask"></i> Tài liệu ôn Hóa <span class="line"></span></div>
+        <div class="file-grid">
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Hóa HK2</h3><div class="desc">Công thức, bài tập có lời giải.</div><div class="meta"><span>10/08/2026</span><span class="size">5.1 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Bài tập hữu cơ</h3><div class="desc">Đồng phân, phản ứng, điều chế.</div><div class="meta"><span>06/08/2026</span><span class="size">4.0 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+        </div>
+    </div>
+
+    <!-- ===== LÝ ===== -->
+    <div id="section-ly" class="hidden-section">
+        <div class="section-title"><i class="fas fa-atom"></i> Tài liệu ôn Lý <span class="line"></span></div>
+        <div class="file-grid">
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Lý HK2</h3><div class="desc">Điện, từ, quang, có đáp án.</div><div class="meta"><span>09/08/2026</span><span class="size">4.3 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Chuyên đề điện xoay chiều</h3><div class="desc">Công thức, bài tập mẫu.</div><div class="meta"><span>05/08/2026</span><span class="size">3.7 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+        </div>
+    </div>
+
+    <!-- ===== SINH ===== -->
+    <div id="section-sinh" class="hidden-section">
+        <div class="section-title"><i class="fas fa-dna"></i> Tài liệu ôn Sinh <span class="line"></span></div>
+        <div class="file-grid">
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Sinh HK2</h3><div class="desc">Di truyền, tiến hóa, sinh thái.</div><div class="meta"><span>08/08/2026</span><span class="size">4.0 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Bài tập di truyền</h3><div class="desc">Quy luật Mendel, tương tác gen.</div><div class="meta"><span>04/08/2026</span><span class="size">3.5 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+        </div>
+    </div>
+
+    <!-- ===== ĐỀ CƯƠNG CUỐI KÌ ===== -->
+    <div id="section-decuong" class="hidden-section">
+        <div class="section-title"><i class="fas fa-file-alt"></i> Đề cương ôn tập cuối kì <span class="line"></span></div>
+        <div style="margin-bottom:20px; padding:16px; background:rgba(0,200,255,0.04); border-radius:20px; border:1px solid rgba(0,200,255,0.08);">
+            <p style="color:#99aacd; font-size:16px;"><i class="fas fa-info-circle" style="color:#00ccff;"></i> Tất cả đề cương đều có <strong style="color:#00ccff;">lời giải chi tiết</strong>, hướng dẫn từng bước.</p>
+        </div>
+        <div class="file-grid">
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Toán cuối kì</h3><div class="desc">Đại số + Hình học, giải chi tiết từng bài.</div><div class="meta"><span>13/08/2026</span><span class="size">6.2 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Văn cuối kì</h3><div class="desc">Phân tích + nghị luận, dàn ý chi tiết.</div><div class="meta"><span>12/08/2026</span><span class="size">4.8 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Anh cuối kì</h3><div class="desc">Ngữ pháp, từ vựng, đọc hiểu giải thích.</div><div class="meta"><span>11/08/2026</span><span class="size">3.5 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Hóa cuối kì</h3><div class="desc">Công thức + bài tập, giải thích chi tiết.</div><div class="meta"><span>10/08/2026</span><span class="size">5.1 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Lý cuối kì</h3><div class="desc">Lý thuyết + bài tập, có lời giải.</div><div class="meta"><span>09/08/2026</span><span class="size">4.3 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+            <div class="file-card"><div class="icon"><i class="fas fa-file-pdf"></i></div><h3>Đề cương Sinh cuối kì</h3><div class="desc">Di truyền, sinh thái, giải chi tiết.</div><div class="meta"><span>08/08/2026</span><span class="size">4.0 MB</span></div><div style="margin-top:14px;"><a href="#" class="btn-download"><i class="fas fa-download"></i> Tải xuống</a></div></div>
+        </div>
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+        <a href="#"><i class="fas fa-chevron-left"></i></a>
+        <a href="#" class="active">1</a>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <a href="#">4</a>
+        <a href="#">5</a>
+        <a href="#"><i class="fas fa-chevron-right"></i></a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="social">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+        </div>
+        <p>© 2026 <strong>Tài liệu ôn tập A1 - Quốc Học Quy Nhơn</strong> — by SƠN</p>
+        <p style="font-size: 12px; color: #334466; margin-top: 6px;">📖 Học không bao giờ là muộn • Chia sẻ là sức mạnh</p>
+    </footer>
+
+</div>
+
+<script>
+    // Particles
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 50; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = 3 + Math.random() * 8;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = 12 + Math.random() * 25 + 's';
+        p.style.animationDelay = Math.random() * 15 + 's';
+        const colors = ['#00ccff', '#0088ff', '#a855f7', '#ff6b9d', '#ffcc00'];
+        p.style.background = `radial-gradient(circle, ${colors[Math.floor(Math.random() * colors.length)]}, transparent)`;
+        p.style.boxShadow = `0 0 ${20 + Math.random() * 40}px ${colors[Math.floor(Math.random() * colors.length)]}44`;
+        container.appendChild(p);
+    }
+
+    // Navigation – chuyển đổi giữa các mục
+    const sections = {
+        home: 'section-home',
+        toan: 'section-toan',
+        van: 'section-van',
+        anh: 'section-anh',
+        hoa: 'section-hoa',
+        ly: 'section-ly',
+        sinh: 'section-sinh',
+        decuong: 'section-decuong'
+    };
+
+    const navLinks = document.querySelectorAll('#mainNav a');
+    const hero = document.getElementById('heroSection');
+
+    function showSection(sectionId) {
+        // Ẩn tất cả
+        document.querySelectorAll('[id^="section-"]').forEach(el => {
+            el.classList.remove('visible-section');
+            el.classList.add('hidden-section');
+        });
+        // Hiện section được chọn
+        const target = document.getElementById(sectionId);
+        if (target) {
+            target.classList.remove('hidden-section');
+            target.classList.add('visible-section');
+        }
+        // Ẩn hero nếu không phải home
+        if (sectionId === 'section-home') {
+            hero.style.display = 'block';
+        } else {
+            hero.style.display = 'none';
+        }
+        // Cập nhật active nav
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.dataset.section === sectionId.replace('section-', '')) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const sec = this.dataset.section;
+            if (sec && sections[sec]) {
+                showSection(sections[sec]);
+            }
+        });
+    });
+
+    // Hiển thị trang chủ mặc định
+    showSection('section-home');
+
+    // Download demo
+    document.querySelectorAll('.btn-download').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('✅ Đã bắt đầu tải xuống (demo)');
+        });
+    });
+
+    // Pagination demo
+    document.querySelectorAll('.pagination a').forEach(p => {
+        p.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelectorAll('.pagination a').forEach(x => x.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
+
+</body>
+</html>
